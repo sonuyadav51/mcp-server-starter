@@ -1,5 +1,7 @@
 # MCP server starter (TypeScript)
 
+[![Claude Code ready](https://img.shields.io/badge/Claude%20Code-ready-F0B43C?labelColor=1A2233)](#claude-code-ready) ![CI](https://github.com/sonuyadav51/mcp-server-starter/actions/workflows/ci.yml/badge.svg)
+
 A small, production-minded starting point for your own [Model Context Protocol](https://modelcontextprotocol.io) server, on the official MCP TypeScript SDK v2. Clone it, replace the example support-ticket tools with your product's jobs, and deploy.
 
 What you get beyond "hello world":
@@ -66,6 +68,15 @@ docker run -p 3000:3000 -e MCP_API_KEYS=me:$(openssl rand -hex 32) -e ALLOWED_HO
 ```
 
 Inspect the tools interactively with `npm run inspect` (MCP Inspector).
+
+## Claude Code ready
+
+Open the repo in Claude Code and ask in plain words: "replace the ticket tools with tools for my orders API", "connect this to Claude Desktop", "deploy it with Docker". Everything Claude needs is in the repo:
+
+- `CLAUDE.md`: the commands, where things live and the rules every tool follows.
+- Skills: `add-mcp-tool`, `connect-mcp-client`, `deploy-mcp-server`.
+- Agent: `mcp-tool-reviewer` checks new tools against the rules.
+- Hooks: block dangerous commands and secret leaks, protect `.env` and lock files, and type-check every `.ts` file Claude edits.
 
 ## Project layout
 
