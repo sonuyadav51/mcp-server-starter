@@ -1,13 +1,13 @@
 # MCP server starter (TypeScript)
 
-[![Claude Code ready](https://img.shields.io/badge/Claude%20Code-ready-F0B43C?labelColor=1A2233)](#claude-code-ready) ![CI](https://github.com/sonuyadav51/mcp-server-starter/actions/workflows/ci.yml/badge.svg)
+[![Claude Code ready](https://img.shields.io/badge/Claude%20Code-ready-F0B43C?labelColor=1A2233)](#claude-code-ready) ![CI](https://github.com/sonuyadav51/mcp-server-starter/actions/workflows/ci.yml/badge.svg) [![M8ven Score](https://m8ven.ai/badge/mcp/sonuyadav51-mcp-server-starter-sftymn?v=e69fb3e45eaf3d7b050d224de1f6439c)](https://m8ven.ai/mcp/sonuyadav51-mcp-server-starter-sftymn?s=readme)
 
 A small, production-minded starting point for your own [Model Context Protocol](https://modelcontextprotocol.io) server, on the official MCP TypeScript SDK v2. Clone it, replace the example support-ticket tools with your product's jobs, and deploy.
 
 What you get beyond "hello world":
 
 - **Job-shaped tools with good descriptions**: four example tools that show the patterns that make models use tools well (search with paging, read one, a reversible write, a destructive write).
-- **Safe writes**: the destructive tool returns a preview first and acts only when called again with `confirm: true`. Tools carry `readOnlyHint` / `destructiveHint` annotations.
+- **Safe writes**: the destructive tool returns a preview first and acts only when called again with `confirm: true`. Every tool sets all four annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) to explicit true/false, which tool directories such as OpenAI's require.
 - **Errors the model can fix**: every error says what was wrong and how to call the tool correctly.
 - **Two transports**: stdio for Claude Code, Claude Desktop and other local clients; Streamable HTTP for remote use.
 - **HTTP hardening**: bearer API keys compared in constant time, per-key rate limits, Host and Origin checks, a `/health` endpoint, and stateless request handling.

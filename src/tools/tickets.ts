@@ -26,7 +26,7 @@ export function registerTicketTools(server: McpServer, store: TicketStore, calle
         limit: z.number().int().min(1).max(PAGE_MAX).default(10).describe('How many to return, 1 to 20. Default 10.'),
         cursor: z.number().int().min(0).default(0).describe('Pass nextCursor from the previous call to get the next page.'),
       }),
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ status, query, limit, cursor }) => {
       const page = store.find({ status, query }, cursor, limit);
@@ -47,7 +47,7 @@ export function registerTicketTools(server: McpServer, store: TicketStore, calle
       title: 'Get one support ticket',
       description: 'Use to read one ticket in full, including its notes. Needs the ticket id, for example "T-1003", which find_tickets returns.',
       inputSchema: z.object({ id: z.string().describe('Ticket id, for example "T-1003".') }),
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ id }) => {
       const t = store.get(id);

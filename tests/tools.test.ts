@@ -30,6 +30,15 @@ describe('tools', () => {
     expect(byName.close_ticket.annotations?.destructiveHint).toBe(true);
   });
 
+  it('sets all four tool hints to explicit booleans (directories reject missing ones)', async () => {
+    const { tools } = await client.listTools();
+    for (const t of tools) {
+      for (const hint of ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint'] as const) {
+        expect(typeof t.annotations?.[hint], `${t.name}.${hint}`).toBe('boolean');
+      }
+    }
+  });
+
   it('finds tickets with paging and structured results', async () => {
     const first = await client.callTool({ name: 'find_tickets', arguments: { limit: 3 } });
     const data = first.structuredContent as { tickets: { id: string }[]; nextCursor: number | null; total: number };
