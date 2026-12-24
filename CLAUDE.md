@@ -20,7 +20,7 @@ A TypeScript MCP server on the official SDK v2 (`@modelcontextprotocol/server`).
 - Descriptions start with "Use to/when", say what comes back and which tool to call next.
 - Every input is a zod schema with `.describe()` and an example value.
 - Results are compact: ids and one-line summaries in text, machine-readable data in `structuredContent`, a `nextCursor` for paging.
-- Read-only tools set `readOnlyHint: true`. Anything that deletes, pays, sends or changes many records sets `destructiveHint: true` and needs the preview-then-`confirm: true` pattern from `close_ticket`.
+- Read-only tools set `readOnlyHint: true`. Anything that deletes, pays, sends or changes many records sets `destructiveHint: true` and needs the preview-then-`confirm: true` pattern from `close_ticket`. Every tool sets all four hints (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) to explicit booleans; a test checks it.
 - Errors use `fixable(problem, howToFix)` so the model can retry correctly.
 - Never log secrets; logs go to stderr only (stdout is the stdio protocol).
 - Every new tool gets tests in `tests/tools.test.ts`: happy path, bad input, and for writes the confirmation path.
